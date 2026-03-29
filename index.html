@@ -1,0 +1,2820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dental Square Peshawar - Premium Dental Care</title>
+<style>
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #00bfff;
+    --primary-dark: #0099cc;
+    --accent: #00e5a0;
+    --gold: #ffd700;
+    --bg-dark: #060612;
+    --bg-section: #0a0a1e;
+    --bg-card: rgba(12, 12, 35, 0.85);
+    --glass: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --text: #e8e8ff;
+    --text-dim: #8888aa;
+    --text-bright: #ffffff;
+    --glow-blue: rgba(0, 191, 255, 0.4);
+    --glow-green: rgba(0, 229, 160, 0.3);
+    --radius: 16px;
+    --radius-lg: 24px;
+    --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* ========== PRELOADER ========== */
+.preloader {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 999999;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.preloader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-ring {
+    width: 80px;
+    height: 80px;
+    border: 3px solid rgba(0, 191, 255, 0.1);
+    border-top: 3px solid var(--primary);
+    border-right: 3px solid var(--accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    position: relative;
+}
+
+.loader-ring::after {
+    content: '🦷';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.2); }
+}
+
+.loader-text {
+    margin-top: 25px;
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.loader-bar {
+    width: 180px;
+    height: 2px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 2px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.loader-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 2px;
+    animation: loadBar 2s ease forwards;
+}
+
+@keyframes loadBar {
+    0% { width: 0; }
+    60% { width: 75%; }
+    100% { width: 100%; }
+}
+
+/* ========== CURSOR ========== */
+.custom-cursor {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--primary);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    transition: transform 0.12s ease, border-color 0.3s ease;
+    mix-blend-mode: difference;
+}
+
+.cursor-trail {
+    width: 35px;
+    height: 35px;
+    background: radial-gradient(circle, rgba(0, 191, 255, 0.12), transparent 70%);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99998;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .custom-cursor, .cursor-trail { display: none !important; }
+    body { cursor: auto !important; }
+}
+
+/* ========== PARTICLES ========== */
+.particles-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.p-dot {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--primary);
+    opacity: 0.2;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    15% { opacity: 0.25; }
+    85% { opacity: 0.25; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10000;
+    transition: var(--transition);
+}
+
+.navbar.scrolled {
+    background: rgba(6, 6, 18, 0.92);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 12px 40px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+}
+
+.nav-brand-icon {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 4px 15px var(--glow-blue);
+}
+
+.nav-brand-text {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.nav-brand-text span:first-child {
+    color: var(--text-bright);
+}
+
+.nav-brand-text span:last-child {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+    align-items: center;
+}
+
+.nav-menu a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: var(--transition);
+    position: relative;
+    padding: 5px 0;
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.nav-menu a:hover, .nav-menu a.active {
+    color: var(--primary);
+}
+
+.nav-menu a:hover::after, .nav-menu a.active::after {
+    width: 100%;
+}
+
+.nav-cta {
+    padding: 10px 24px !important;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+    border-radius: 10px !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 15px var(--glow-blue);
+}
+
+.nav-cta::after { display: none !important; }
+
+.nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px var(--glow-blue) !important;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 10001;
+    padding: 5px;
+}
+
+.hamburger span {
+    width: 26px;
+    height: 2px;
+    background: var(--text-bright);
+    border-radius: 2px;
+    transition: var(--transition);
+}
+
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* ========== HERO ========== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 40px 80px;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.2;
+    filter: blur(2px);
+}
+
+.hero-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(6,6,18,0.95), rgba(6,6,18,0.7), rgba(0,191,255,0.08));
+}
+
+.hero-gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+}
+
+.hero-gradient-orb.orb1 {
+    width: 500px;
+    height: 500px;
+    background: rgba(0, 191, 255, 0.08);
+    top: -10%;
+    right: -5%;
+    animation: orbFloat 12s ease-in-out infinite;
+}
+
+.hero-gradient-orb.orb2 {
+    width: 400px;
+    height: 400px;
+    background: rgba(0, 229, 160, 0.06);
+    bottom: -10%;
+    left: -5%;
+    animation: orbFloat 15s ease-in-out infinite reverse;
+}
+
+@keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0); }
+    33% { transform: translate(30px, -20px); }
+    66% { transform: translate(-20px, 30px); }
+}
+
+.hero-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content {
+    animation: fadeInUp 1s ease 0.3s both;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    font-size: 12px;
+    color: var(--primary);
+    margin-bottom: 28px;
+    backdrop-filter: blur(10px);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.hero-badge-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 68px);
+    font-weight: 800;
+    line-height: 1.08;
+    margin-bottom: 24px;
+    letter-spacing: -1.5px;
+    color: var(--text-bright);
+}
+
+.hero h1 .highlight {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% auto;
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+}
+
+.hero p {
+    font-size: 17px;
+    color: var(--text-dim);
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 36px;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 16px 32px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    font-family: inherit;
+}
+
+.btn-glow {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    box-shadow: 0 6px 25px var(--glow-blue);
+}
+
+.btn-glow:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 40px var(--glow-blue);
+}
+
+.btn-glow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.6s ease;
+}
+
+.btn-glow:hover::before { left: 100%; }
+
+.btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: rgba(0, 191, 255, 0.06);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(0, 191, 255, 0.15);
+}
+
+.hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: fadeInUp 1s ease 0.6s both;
+}
+
+.hero-img-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+}
+
+.hero-img-main {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5), 0 0 40px var(--glow-blue);
+    border: 1px solid rgba(0, 191, 255, 0.15);
+    transform: perspective(800px) rotateY(-5deg) rotateX(3deg);
+    transition: transform 0.6s ease;
+}
+
+.hero-img-main:hover {
+    transform: perspective(800px) rotateY(0deg) rotateX(0deg) scale(1.02);
+}
+
+.hero-img-main img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-float-card {
+    position: absolute;
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(15px);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: floatCard 5s ease-in-out infinite;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.hero-float-card.card1 {
+    top: -15px;
+    right: -20px;
+    animation-delay: 0s;
+}
+
+.hero-float-card.card2 {
+    bottom: -15px;
+    left: -20px;
+    animation-delay: 2s;
+}
+
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.float-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.float-card-icon.blue { background: rgba(0, 191, 255, 0.15); }
+.float-card-icon.green { background: rgba(0, 229, 160, 0.15); }
+
+.float-card-info h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-bright);
+}
+
+.float-card-info span {
+    font-size: 12px;
+    color: var(--text-dim);
+}
+
+.hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid var(--glass-border);
+}
+
+.hero-stat h3 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.hero-stat p {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+/* ========== SECTION COMMON ========== */
+section {
+    padding: 100px 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.section-head {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 18px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    font-size: 11px;
+    color: var(--primary);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 18px;
+    backdrop-filter: blur(8px);
+}
+
+.section-head h2 {
+    font-size: clamp(28px, 3.5vw, 48px);
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text-bright);
+    letter-spacing: -0.5px;
+}
+
+.section-head p {
+    font-size: 16px;
+    color: var(--text-dim);
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+.divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+}
+
+/* ========== SERVICES ========== */
+.services-section {
+    background: var(--bg-section);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+}
+
+.service-card {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: var(--transition);
+    position: relative;
+    backdrop-filter: blur(10px);
+}
+
+.service-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    border-color: rgba(0, 191, 255, 0.25);
+    box-shadow: 0 20px 50px rgba(0, 191, 255, 0.12), 0 0 30px rgba(0, 191, 255, 0.06);
+}
+
+.service-card-img {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    position: relative;
+}
+
+.service-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.service-card:hover .service-card-img img {
+    transform: scale(1.08);
+}
+
+.service-card-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(6,6,18,0.9));
+}
+
+.service-card-body {
+    padding: 28px;
+}
+
+.service-card-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, rgba(0, 191, 255, 0.12), rgba(0, 229, 160, 0.08));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 18px;
+    border: 1px solid var(--glass-border);
+    transition: var(--transition);
+}
+
+.service-card:hover .service-card-icon {
+    transform: rotate(-8deg) scale(1.1);
+    box-shadow: 0 0 20px var(--glow-blue);
+}
+
+.service-card-body h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text-bright);
+}
+
+.service-card-body p {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.service-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.service-card-link:hover {
+    gap: 14px;
+    color: var(--accent);
+}
+
+/* ========== GALLERY ========== */
+.gallery-section {
+    background: var(--bg-dark);
+    overflow: hidden;
+}
+
+.gallery-scroll {
+    display: flex;
+    gap: 20px;
+    animation: scrollGallery 40s linear infinite;
+    width: max-content;
+}
+
+.gallery-scroll:hover {
+    animation-play-state: paused;
+}
+
+@keyframes scrollGallery {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.gallery-item {
+    width: 300px;
+    height: 220px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    flex-shrink: 0;
+    position: relative;
+    border: 1px solid var(--glass-border);
+    transition: var(--transition);
+}
+
+.gallery-item:hover {
+    transform: scale(1.04);
+    border-color: rgba(0, 191, 255, 0.3);
+    box-shadow: 0 10px 40px rgba(0, 191, 255, 0.15);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-item-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(6,6,18,0.85));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+}
+
+.gallery-item:hover .gallery-item-overlay {
+    opacity: 1;
+}
+
+.gallery-item-overlay span {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-bright);
+}
+
+/* ========== VIDEO SECTION ========== */
+.video-section {
+    background: var(--bg-section);
+    text-align: center;
+}
+
+.video-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 25px 80px rgba(0,0,0,0.4), 0 0 50px rgba(0, 191, 255, 0.08);
+}
+
+.video-wrapper video {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius-lg);
+}
+
+.video-poster-wrap {
+    position: relative;
+    cursor: pointer;
+}
+
+.video-poster-wrap img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    display: block;
+}
+
+.video-poster-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(6,6,18,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+}
+
+.video-poster-wrap:hover .video-poster-overlay {
+    background: rgba(6,6,18,0.3);
+}
+
+.play-btn {
+    width: 80px;
+    height: 80px;
+    background: rgba(0, 191, 255, 0.2);
+    border: 2px solid var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    backdrop-filter: blur(10px);
+    animation: playPulse 2s ease-in-out infinite;
+}
+
+.play-btn:hover {
+    background: var(--primary);
+    transform: scale(1.1);
+}
+
+.play-btn::after {
+    content: '';
+    width: 0;
+    height: 0;
+    border-left: 22px solid var(--text-bright);
+    border-top: 14px solid transparent;
+    border-bottom: 14px solid transparent;
+    margin-left: 5px;
+}
+
+@keyframes playPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0, 191, 255, 0.4); }
+    50% { box-shadow: 0 0 0 20px rgba(0, 191, 255, 0); }
+}
+
+/* ========== ABOUT ========== */
+.about-section {
+    background: var(--bg-dark);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.about-images {
+    position: relative;
+}
+
+.about-img-1 {
+    width: 100%;
+    max-width: 420px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    border: 1px solid var(--glass-border);
+}
+
+.about-img-1 img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    display: block;
+}
+
+.about-img-2 {
+    width: 240px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    position: absolute;
+    bottom: -30px;
+    right: -20px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.5);
+    border: 2px solid var(--primary);
+}
+
+.about-img-2 img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.about-text h3 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-bright);
+}
+
+.about-text p {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 35px;
+}
+
+.about-feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.about-feature:hover {
+    border-color: rgba(0, 191, 255, 0.2);
+    background: rgba(0, 191, 255, 0.04);
+}
+
+.about-feature span:first-child {
+    font-size: 18px;
+}
+
+/* Stats Cards */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 30px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0, 191, 255, 0.25);
+    box-shadow: 0 15px 40px rgba(0, 191, 255, 0.1);
+}
+
+.stat-card .stat-num {
+    font-size: 38px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+    line-height: 1.2;
+}
+
+.stat-card .stat-label {
+    font-size: 12px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 6px;
+}
+
+/* ========== PRICING ========== */
+.pricing-section {
+    background: var(--bg-section);
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+}
+
+.pricing-card {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 40px 32px;
+    text-align: center;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.pricing-card.popular {
+    border-color: rgba(0, 191, 255, 0.25);
+    background: linear-gradient(180deg, rgba(0, 191, 255, 0.06), var(--bg-card));
+}
+
+.pricing-card.popular::before {
+    content: 'MOST POPULAR';
+    position: absolute;
+    top: 18px;
+    right: -32px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #000;
+    padding: 4px 40px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transform: rotate(45deg);
+}
+
+.pricing-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0, 191, 255, 0.3);
+    box-shadow: 0 20px 60px rgba(0, 191, 255, 0.12);
+}
+
+.pricing-card .pricing-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, rgba(0, 191, 255, 0.12), rgba(0, 229, 160, 0.08));
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    border: 1px solid var(--glass-border);
+}
+
+.pricing-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text-bright);
+}
+
+.pricing-card .pricing-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+}
+
+.pricing-card .price {
+    font-size: 44px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 24px;
+}
+
+.pricing-card .price small {
+    font-size: 16px;
+    font-weight: 400;
+    -webkit-text-fill-color: var(--text-dim);
+}
+
+.pricing-features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 28px;
+}
+
+.pricing-features li {
+    padding: 10px 0;
+    color: var(--text-dim);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.pricing-features li span.check {
+    color: var(--accent);
+    font-weight: 700;
+    width: 20px;
+    height: 20px;
+    background: rgba(0, 229, 160, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+/* ========== TESTIMONIALS ========== */
+.testimonials-section {
+    background: var(--bg-dark);
+    overflow: hidden;
+}
+
+.testimonials-track {
+    display: flex;
+    gap: 24px;
+    animation: slideTestimonials 35s linear infinite;
+    width: max-content;
+}
+
+.testimonials-track:hover {
+    animation-play-state: paused;
+}
+
+@keyframes slideTestimonials {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.testimonial-card {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    min-width: 380px;
+    max-width: 380px;
+    flex-shrink: 0;
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+}
+
+.testimonial-card:hover {
+    border-color: rgba(0, 191, 255, 0.25);
+    box-shadow: 0 10px 40px rgba(0, 191, 255, 0.08);
+}
+
+.testimonial-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.testimonial-stars {
+    display: flex;
+    gap: 3px;
+    color: var(--gold);
+    font-size: 14px;
+}
+
+.testimonial-quote-icon {
+    font-size: 28px;
+    color: rgba(0, 191, 255, 0.2);
+    line-height: 1;
+}
+
+.testimonial-card blockquote {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text-dim);
+    margin-bottom: 22px;
+    font-style: italic;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.testimonial-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--glass-border);
+}
+
+.testimonial-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.testimonial-avatar-text {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    color: #000;
+}
+
+.testimonial-info h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-bright);
+}
+
+.testimonial-info span {
+    font-size: 12px;
+    color: var(--text-dim);
+}
+
+/* ========== TEAM ========== */
+.team-section {
+    background: var(--bg-section);
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+}
+
+.team-card {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.team-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0, 191, 255, 0.25);
+    box-shadow: 0 20px 50px rgba(0, 191, 255, 0.1);
+}
+
+.team-card-img {
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    position: relative;
+}
+
+.team-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.team-card:hover .team-card-img img {
+    transform: scale(1.08);
+}
+
+.team-card-body {
+    padding: 24px;
+}
+
+.team-card-body h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-bright);
+    margin-bottom: 4px;
+}
+
+.team-card-body p {
+    font-size: 13px;
+    color: var(--primary);
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.team-card-body .team-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.6;
+}
+
+/* ========== CONTACT ========== */
+.contact-section {
+    background: var(--bg-dark);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.contact-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 10px;
+}
+
+.contact-info-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.contact-info-item:hover {
+    border-color: rgba(0, 191, 255, 0.2);
+    transform: translateX(5px);
+}
+
+.contact-info-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, rgba(0, 191, 255, 0.12), rgba(0, 229, 160, 0.08));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.contact-info-item h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-bright);
+    margin-bottom: 3px;
+}
+
+.contact-info-item p, .contact-info-item a {
+    font-size: 14px;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-info-item a:hover { color: var(--primary); }
+
+.contact-form-card {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-form-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.form-row.full { grid-template-columns: 1fr; }
+
+.form-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 7px;
+    color: var(--text);
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+    width: 100%;
+    padding: 13px 16px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    transition: var(--transition);
+    outline: none;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.12);
+    background: rgba(0, 191, 255, 0.02);
+}
+
+.form-field textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.form-field select option {
+    background: var(--bg-dark);
+    color: var(--text);
+}
+
+.form-submit-btn {
+    margin-top: 8px;
+    width: 100%;
+}
+
+/* ========== MAP ========== */
+.map-section {
+    padding: 0;
+    position: relative;
+    height: 350px;
+    background: var(--bg-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 1px solid var(--glass-border);
+}
+
+.map-placeholder {
+    text-align: center;
+}
+
+.map-placeholder .map-icon {
+    font-size: 50px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.map-placeholder p {
+    font-size: 16px;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+}
+
+.map-placeholder a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.map-placeholder a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+/* ========== FLOATING BTNS ========== */
+.floating-btn {
+    position: fixed;
+    bottom: 28px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    z-index: 9999;
+    transition: var(--transition);
+    cursor: pointer;
+    font-size: 26px;
+}
+
+.floating-wa {
+    right: 28px;
+    background: #25d366;
+    box-shadow: 0 5px 25px rgba(37, 211, 102, 0.35);
+    animation: floatPulseGreen 2s ease-in-out infinite;
+}
+
+.floating-call {
+    left: 28px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    box-shadow: 0 5px 25px var(--glow-blue);
+    animation: floatPulseBlue 2s ease-in-out infinite 0.5s;
+}
+
+@keyframes floatPulseGreen {
+    0%, 100% { box-shadow: 0 5px 25px rgba(37, 211, 102, 0.35); }
+    50% { box-shadow: 0 5px 40px rgba(37, 211, 102, 0.55), 0 0 60px rgba(37, 211, 102, 0.15); }
+}
+
+@keyframes floatPulseBlue {
+    0%, 100% { box-shadow: 0 5px 25px var(--glow-blue); }
+    50% { box-shadow: 0 5px 40px rgba(0, 191, 255, 0.5), 0 0 60px rgba(0, 191, 255, 0.15); }
+}
+
+.floating-btn:hover {
+    transform: scale(1.12) translateY(-4px);
+}
+
+.floating-btn .ring {
+    position: absolute;
+    inset: -4px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    animation: ringOut 2.5s ease-out infinite;
+    opacity: 0;
+}
+
+@keyframes ringOut {
+    0% { transform: scale(1); opacity: 0.5; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+
+.floating-wa .ring { border-color: #25d366; }
+.floating-call .ring { border-color: var(--primary); }
+
+/* ========== FOOTER ========== */
+.footer {
+    background: rgba(5, 5, 12, 0.95);
+    border-top: 1px solid var(--glass-border);
+    padding: 60px 40px 30px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.footer-brand-text {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.footer-brand-text span:first-child { color: var(--text-bright); }
+.footer-brand-text span:last-child {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.footer p {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    max-width: 300px;
+}
+
+.footer h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 18px;
+    color: var(--text-bright);
+}
+
+.footer ul {
+    list-style: none;
+}
+
+.footer ul li {
+    margin-bottom: 10px;
+}
+
+.footer ul a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.footer ul a:hover {
+    color: var(--primary);
+    padding-left: 5px;
+}
+
+.footer-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-social a:hover {
+    border-color: var(--primary);
+    background: rgba(0, 191, 255, 0.08);
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    margin-top: 40px;
+    border-top: 1px solid var(--glass-border);
+    max-width: 1300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.footer-bottom p {
+    font-size: 13px;
+    color: var(--text-dim);
+    max-width: 100%;
+}
+
+/* ========== SCROLL ANIMATIONS ========== */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-left.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-right.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero p { margin-left: auto; margin-right: auto; }
+    .hero-btns { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-visual { margin-top: 40px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-images { display: flex; justify-content: center; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    section { padding: 70px 20px; }
+    .navbar { padding: 14px 20px; }
+    .navbar.scrolled { padding: 10px 20px; }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: rgba(6, 6, 18, 0.96);
+        backdrop-filter: blur(25px);
+        flex-direction: column;
+        padding: 90px 35px 40px;
+        gap: 0;
+        transition: right 0.4s ease;
+        border-left: 1px solid var(--glass-border);
+    }
+
+    .nav-menu.open { right: 0; }
+
+    .nav-menu li { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+
+    .hamburger { display: flex; }
+
+    .hero { padding: 110px 20px 60px; }
+    .hero-img-main img { height: 280px; }
+    .hero-float-card { display: none; }
+    .hero-stats { gap: 25px; flex-wrap: wrap; }
+
+    .services-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .about-features { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+
+    .about-img-2 { position: static; width: 100%; margin-top: 15px; }
+    .about-images { flex-direction: column; align-items: center; }
+    .about-img-1 { max-width: 100%; }
+
+    .testimonial-card { min-width: 300px; max-width: 300px; }
+    .gallery-item { width: 240px; height: 180px; }
+
+    .floating-btn { width: 52px; height: 52px; bottom: 20px; font-size: 22px; }
+    .floating-wa { right: 16px; }
+    .floating-call { left: 16px; }
+
+    .footer { padding: 40px 20px 100px; }
+}
+
+@media (max-width: 480px) {
+    .hero h1 { font-size: 30px; }
+    .hero-btns { flex-direction: column; align-items: center; }
+    .btn { width: 100%; justify-content: center; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+    <div class="loader-ring"></div>
+    <div class="loader-text">Dental Square</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- CUSTOM CURSOR -->
+<div class="custom-cursor" id="customCursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- PARTICLES -->
+<div class="particles-bg" id="particlesBg"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="mainNav">
+    <a href="#hero" class="nav-brand">
+        <div class="nav-brand-icon">🦷</div>
+        <div class="nav-brand-text">
+            <span>Dental</span><span>Square</span>
+        </div>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+        <li><a href="#hero" onclick="closeMenu()">Home</a></li>
+        <li><a href="#services" onclick="closeMenu()">Services</a></li>
+        <li><a href="#gallery" onclick="closeMenu()">Gallery</a></li>
+        <li><a href="#about" onclick="closeMenu()">About</a></li>
+        <li><a href="#pricing" onclick="closeMenu()">Pricing</a></li>
+        <li><a href="#testimonials" onclick="closeMenu()">Reviews</a></li>
+        <li><a href="#team" onclick="closeMenu()">Team</a></li>
+        <li><a href="#contact" class="nav-cta" onclick="closeMenu()">Book Now</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="hero-bg">
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1920&q=80" alt="Dental Clinic">
+        <div class="hero-bg-overlay"></div>
+    </div>
+    <div class="hero-gradient-orb orb1"></div>
+    <div class="hero-gradient-orb orb2"></div>
+
+    <div class="hero-inner">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                Peshawar's Premium Dental Care
+            </div>
+            <h1>Your Smile,<br>Our <span class="highlight">Priority</span></h1>
+            <p>Welcome to Dental Square Peshawar — where advanced technology meets compassionate dental care. Experience world-class treatments in a comfortable, modern environment.</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn btn-glow">📅 Book Appointment</a>
+                <a href="tel:+923018037442" class="btn btn-outline">📞 Call Now</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <h3>15K+</h3>
+                    <p>Happy Patients</p>
+                </div>
+                <div class="hero-stat">
+                    <h3>12+</h3>
+                    <p>Years Experience</p>
+                </div>
+                <div class="hero-stat">
+                    <h3>98%</h3>
+                    <p>Success Rate</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-img-wrapper">
+                <div class="hero-img-main">
+                    <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&q=80" alt="Modern Dental Treatment">
+                </div>
+                <div class="hero-float-card card1">
+                    <div class="float-card-icon blue">😊</div>
+                    <div class="float-card-info">
+                        <h4>5-Star Rated</h4>
+                        <span>500+ Google Reviews</span>
+                    </div>
+                </div>
+                <div class="hero-float-card card2">
+                    <div class="float-card-icon green">✅</div>
+                    <div class="float-card-info">
+                        <h4>Verified Clinic</h4>
+                        <span>PMDC Certified Doctors</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="section-tag">✦ Our Services</span>
+            <h2>Advanced Dental <span class="highlight">Solutions</span></h2>
+            <p>Comprehensive dental care using the latest technology for beautiful, healthy smiles that last a lifetime.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card reveal" style="transition-delay:0.1s">
+                <div class="service-card-img">
+                    <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=80" alt="Teeth Whitening">
+                    <div class="service-card-img-overlay"></div>
+                </div>
+                <div class="service-card-body">
+                    <div class="service-card-icon">✨</div>
+                    <h3>Teeth Whitening</h3>
+                    <p>Professional-grade laser whitening for a brilliant smile. Achieve up to 8 shades whiter teeth in a single visit with zero sensitivity.</p>
+                    <a href="#contact" class="service-card-link">Book Now →</a>
+                </div>
+            </div>
+
+            <div class="service-card reveal" style="transition-delay:0.2s">
+                <div class="service-card-img">
+                    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&q=80" alt="Dental Implants">
+                    <div class="service-card-img-overlay"></div>
+                </div>
+                <div class="service-card-body">
+                    <div class="service-card-icon">🦷</div>
+                    <h3>Dental Implants</h3>
+                    <p>Permanent titanium implants that look and feel like natural teeth. 98% success rate with advanced 3D-guided placement technology.</p>
+                    <a href="#contact" class="service-card-link">Book Now →</a>
+                </div>
+            </div>
+
+            <div class="service-card reveal" style="transition-delay:0.3s">
+                <div class="service-card-img">
+                    <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=600&q=80" alt="Braces and Aligners">
+                    <div class="service-card-img-overlay"></div>
+                </div>
+                <div class="service-card-body">
+                    <div class="service-card-icon">😁</div>
+                    <h3>Braces & Aligners</h3>
+                    <p>Invisible aligners and modern ceramic braces for perfect alignment. Comfortable, aesthetic, and effective orthodontic solutions.</p>
+                    <a href="#contact" class="service-card-link">Book Now →</a>
+                </div>
+            </div>
+
+            <div class="service-card reveal" style="transition-delay:0.4s">
+                <div class="service-card-img">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=600&q=80" alt="Root Canal Treatment">
+                    <div class="service-card-img-overlay"></div>
+                </div>
+                <div class="service-card-body">
+                    <div class="service-card-icon">💉</div>
+                    <h3>Root Canal</h3>
+                    <p>Painless root canal therapy with rotary endodontics. Save your natural teeth with our gentle, efficient treatment approach.</p>
+                    <a href="#contact" class="service-card-link">Book Now →</a>
+                </div>
+            </div>
+
+            <div class="service-card reveal" style="transition-delay:0.5s">
+                <div class="service-card-img">
+                    <img src="https://images.unsplash.com/photo-1606265752439-1f18756aa5fc?w=600&q=80" alt="Smile Design">
+                    <div class="service-card-img-overlay"></div>
+                </div>
+                <div class="service-card-body">
+                    <div class="service-card-icon">💎</div>
+                    <h3>Smile Design</h3>
+                    <p>Complete smile makeover with digital smile design. Porcelain veneers, bonding, and contouring for your dream smile.</p>
+                    <a href="#contact" class="service-card-link">Book Now →</a>
+                </div>
+            </div>
+
+            <div class="service-card reveal" style="transition-delay:0.6s">
+                <div class="service-card-img">
+                    <img src="https://images.unsplash.com/photo-1445527815600-1a4c6d128643?w=600&q=80" alt="Pediatric Dentistry">
+                    <div class="service-card-img-overlay"></div>
+                </div>
+                <div class="service-card-body">
+                    <div class="service-card-icon">👶</div>
+                    <h3>Kids Dentistry</h3>
+                    <p>Gentle, child-friendly dental care in a fun environment. Preventive treatments, sealants, and fluoride for growing smiles.</p>
+                    <a href="#contact" class="service-card-link">Book Now →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="section-tag">📸 Our Gallery</span>
+            <h2>See Our <span class="highlight">Work</span></h2>
+            <p>Browse through real photos from our clinic, treatments, and happy patient transformations.</p>
+        </div>
+    </div>
+    <div class="gallery-scroll" id="galleryScroll">
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1629909615957-be38d6bd8561?w=600&q=80" alt="Dental Clinic Interior">
+            <div class="gallery-item-overlay"><span>🏥 Modern Clinic Interior</span></div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&q=80" alt="Dental Treatment">
+            <div class="gallery-item-overlay"><span>🦷 Implant Procedure</span></div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&q=80" alt="Patient Care">
+            <div class="gallery-item-overlay"><span>😊 Patient Care</span></div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=80" alt="Teeth Whitening">
+            <div class="gallery-item-overlay"><span>✨ Whitening Results</span></div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=600&q=80" alt="Dental Technology">
+            <div class="gallery-item-overlay"><span>🔬 Advanced Equipment</span></div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=600&q=80" alt="Orthodontics">
+            <div class="gallery-item-overlay"><span>😁 Orthodontic Care</span></div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80" alt="Lab Work">
+            <div class="gallery-item-overlay"><span>🔧 Precision Lab Work</span></div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=600&q=80" alt="Happy Patient">
+            <div class="gallery-item-overlay"><span>💫 Happy Smile</span></div>
+        </div>
+        <!-- Duplicate for infinite scroll -->
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1629909615957-be38d6bd8561?w=600&q=80" alt="Dental Clinic Interior">
+            <div class="gallery-item-overlay"><span>🏥 Modern Clinic Interior</span></div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&q=80" alt="Dental Treatment">
+            <div class="gallery-item-overlay"><span>🦷 Implant Procedure</span></div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&q=80" alt="Patient Care">
+            <div class="gallery-item-overlay"><span>😊 Patient Care</span></div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=80" alt="Teeth Whitening">
+            <div class="gallery-item-overlay"><span>✨ Whitening Results</span></div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=600&q=80" alt="Dental Technology">
+            <div class="gallery-item-overlay"><span>🔬 Advanced Equipment</span></div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=600&q=80" alt="Orthodontics">
+            <div class="gallery-item-overlay"><span>😁 Orthodontic Care</span></div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80" alt="Lab Work">
+            <div class="gallery-item-overlay"><span>🔧 Precision Lab Work</span></div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=600&q=80" alt="Happy Patient">
+            <div class="gallery-item-overlay"><span>💫 Happy Smile</span></div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VIDEO SECTION -->
+<section class="video-section" id="video">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="section-tag">🎬 Clinic Tour</span>
+            <h2>Experience Our <span class="highlight">Clinic</span></h2>
+            <p>Take a virtual tour of our state-of-the-art dental facility in Peshawar.</p>
+        </div>
+        <div class="video-wrapper reveal">
+            <div class="video-poster-wrap" id="videoPoster" onclick="playVideo()">
+                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200&q=80" alt="Clinic Tour Video">
+                <div class="video-poster-overlay">
+                    <div class="play-btn"></div>
+                </div>
+            </div>
+            <video id="clinicVideo" controls style="display:none" poster="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200&q=80">
+                <source src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="section-tag">🏥 About Us</span>
+            <h2>Why Choose <span class="highlight">Dental Square</span></h2>
+            <p>Peshawar's most trusted dental clinic with a legacy of excellence and compassion.</p>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-images reveal-left">
+                <div class="about-img-1">
+                    <img src="https://images.unsplash.com/photo-1629909615957-be38d6bd8561?w=700&q=80" alt="Dental Square Clinic">
+                </div>
+                <div class="about-img-2">
+                    <img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=400&q=80" alt="Dental Equipment">
+                </div>
+            </div>
+
+            <div class="about-text reveal-right">
+                <h3>A Decade of Transforming Smiles in Peshawar</h3>
+                <p>Dental Square Peshawar has been at the forefront of dental innovation since 2012. Our PMDC-certified specialists combine cutting-edge technology with a warm, patient-first approach. From routine cleanings to complex reconstructive procedures, every treatment is delivered with precision, care, and a commitment to lasting results.</p>
+
+                <div class="about-features">
+                    <div class="about-feature"><span>🔬</span> Latest Technology</div>
+                    <div class="about-feature"><span>👨‍⚕️</span> Expert Specialists</div>
+                    <div class="about-feature"><span>💯</span> Sterilized Environment</div>
+                    <div class="about-feature"><span>🕐</span> Flexible Timings</div>
+                    <div class="about-feature"><span>💳</span> Easy Payment Plans</div>
+                    <div class="about-feature"><span>🏆</span> Award Winning Care</div>
+                </div>
+
+                <a href="#contact" class="btn btn-glow">Book Free Consultation →</a>
+            </div>
+        </div>
+
+        <div class="stats-row reveal">
+            <div class="stat-card">
+                <span class="stat-num" data-target="15000">0</span>
+                <span class="stat-label">Happy Patients</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num" data-target="12">0</span>
+                <span class="stat-label">Years Experience</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num" data-target="98">0</span>
+                <span class="stat-label">Success Rate %</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num" data-target="8">0</span>
+                <span class="stat-label">Expert Doctors</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="section-tag">💰 Pricing</span>
+            <h2>Transparent <span class="highlight">Pricing Plans</span></h2>
+            <p>Quality dental care at honest prices. No hidden fees, no surprises — just exceptional value.</p>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="pricing-card reveal" style="transition-delay:0.1s">
+                <div class="pricing-icon">🪥</div>
+                <h3>Basic Checkup</h3>
+                <p class="pricing-desc">Essential dental care package</p>
+                <div class="price">PKR 2,000<small>/visit</small></div>
+                <ul class="pricing-features">
+                    <li><span class="check">✓</span> Complete Oral Exam</li>
+                    <li><span class="check">✓</span> Professional Scaling</li>
+                    <li><span class="check">✓</span> Digital X-Ray</li>
+                    <li><span class="check">✓</span> Treatment Plan</li>
+                    <li><span class="check">✓</span> Oral Health Report</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline" style="width:100%;justify-content:center;">Get Started</a>
+            </div>
+
+            <div class="pricing-card popular reveal" style="transition-delay:0.2s">
+                <div class="pricing-icon">✨</div>
+                <h3>Premium Smile</h3>
+                <p class="pricing-desc">Advanced cosmetic treatment</p>
+                <div class="price">PKR 8,000<small>/session</small></div>
+                <ul class="pricing-features">
+                    <li><span class="check">✓</span> Everything in Basic</li>
+                    <li><span class="check">✓</span> Teeth Whitening</li>
+                    <li><span class="check">✓</span> Cosmetic Consultation</li>
+                    <li><span class="check">✓</span> Custom Treatment Plan</li>
+                    <li><span class="check">✓</span> Priority Scheduling</li>
+                    <li><span class="check">✓</span> Follow-up Care</li>
+                </ul>
+                <a href="#contact" class="btn btn-glow" style="width:100%;justify-content:center;">Book Now →</a>
+            </div>
+
+            <div class="pricing-card reveal" style="transition-delay:0.3s">
+                <div class="pricing-icon">💎</div>
+                <h3>Complete Care</h3>
+                <p class="pricing-desc">Full dental treatment package</p>
+                <div class="price">PKR 15,000<small>/package</small></div>
+                <ul class="pricing-features">
+                    <li><span class="check">✓</span> Everything in Premium</li>
+                    <li><span class="check">✓</span> Dental Implant Consult</li>
+                    <li><span class="check">✓</span> Orthodontic Assessment</li>
+                    <li><span class="check">✓</span> Emergency Priority</li>
+                    <li><span class="check">✓</span> Annual Maintenance</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline" style="width:100%;justify-content:center;">Get Started</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="section-tag">⭐ Reviews</span>
+            <h2>What Our Patients <span class="highlight">Say</span></h2>
+            <p>Real stories from real patients who transformed their smiles at Dental Square Peshawar.</p>
+        </div>
+    </div>
+    <div class="testimonials-track" id="testimonialsTrack">
+        <div class="testimonial-card">
+            <div class="testimonial-top">
+                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-quote-icon">❝</div>
+            </div>
+            <blockquote>"Best dental experience I've ever had. The team at Dental Square is incredibly professional. My teeth whitening results are amazing — everyone notices my smile now!"</blockquote>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Patient"></div>
+                <div class="testimonial-info"><h4>Ahmad Shah</h4><span>Teeth Whitening</span></div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="testimonial-top">
+                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-quote-icon">❝</div>
+            </div>
+            <blockquote>"I was so scared of dental implants, but the doctors made it completely painless. The results look 100% natural. Can't believe I waited so long. Highly recommended!"</blockquote>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Patient"></div>
+                <div class="testimonial-info"><h4>Ayesha Khan</h4><span>Dental Implants</span></div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="testimonial-top">
+                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-quote-icon">❝</div>
+            </div>
+            <blockquote>"My invisible aligners changed my life! After just 7 months, my teeth are perfectly straight. The staff is always warm and professional. Worth every rupee!"</blockquote>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="Patient"></div>
+                <div class="testimonial-info"><h4>Faisal Afridi</h4><span>Clear Aligners</span></div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="testimonial-top">
+                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-quote-icon">❝</div>
+            </div>
+            <blockquote>"Root canal at Dental Square was absolutely painless! I didn't feel a thing. The advanced equipment they use gives you confidence. Best clinic in Peshawar!"</blockquote>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Patient"></div>
+                <div class="testimonial-info"><h4>Nadia Gul</h4><span>Root Canal</span></div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="testimonial-top">
+                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-quote-icon">❝</div>
+            </div>
+            <blockquote>"Brought my whole family here and we all love it. The kids' dentistry section is amazing — my children actually look forward to dental visits now. Incredible team!"</blockquote>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="Patient"></div>
+                <div class="testimonial-info"><h4>Tariq Mahmood</h4><span>Family Patient</span></div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="testimonial-top">
+                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-quote-icon">❝</div>
+            </div>
+            <blockquote>"My smile makeover was the best decision ever. The digital smile design showed me the results before starting. Every detail was perfect. Thank you Dental Square!"</blockquote>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80" alt="Patient"></div>
+                <div class="testimonial-info"><h4>Sana Bibi</h4><span>Smile Makeover</span></div>
+            </div>
+        </div>
+
+        <!-- Duplicates for infinite scroll -->
+        <div class="testimonial-card">
+            <div class="testimonial-top">
+                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-quote-icon">❝</div>
+            </div>
+            <blockquote>"Best dental experience I've ever had. The team at Dental Square is incredibly professional. My teeth whitening results are amazing — everyone notices my smile now!"</blockquote>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Patient"></div>
+                <div class="testimonial-info"><h4>Ahmad Shah</h4><span>Teeth Whitening</span></div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="testimonial-top">
+                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-quote-icon">❝</div>
+            </div>
+            <blockquote>"I was so scared of dental implants, but the doctors made it completely painless. The results look 100% natural. Can't believe I waited so long. Highly recommended!"</blockquote>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Patient"></div>
+                <div class="testimonial-info"><h4>Ayesha Khan</h4><span>Dental Implants</span></div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="testimonial-top">
+                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-quote-icon">❝</div>
+            </div>
+            <blockquote>"My invisible aligners changed my life! After just 7 months, my teeth are perfectly straight. The staff is always warm and professional. Worth every rupee!"</blockquote>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="Patient"></div>
+                <div class="testimonial-info"><h4>Faisal Afridi</h4><span>Clear Aligners</span></div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="testimonial-top">
+                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-quote-icon">❝</div>
+            </div>
+            <blockquote>"Root canal at Dental Square was absolutely painless! I didn't feel a thing. The advanced equipment they use gives you confidence. Best clinic in Peshawar!"</blockquote>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Patient"></div>
+                <div class="testimonial-info"><h4>Nadia Gul</h4><span>Root Canal</span></div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="testimonial-top">
+                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-quote-icon">❝</div>
+            </div>
+            <blockquote>"Brought my whole family here and we all love it. The kids' dentistry section is amazing — my children actually look forward to dental visits now. Incredible team!"</blockquote>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="Patient"></div>
+                <div class="testimonial-info"><h4>Tariq Mahmood</h4><span>Family Patient</span></div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="testimonial-top">
+                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-quote-icon">❝</div>
+            </div>
+            <blockquote>"My smile makeover was the best decision ever. The digital smile design showed me the results before starting. Every detail was perfect. Thank you Dental Square!"</blockquote>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80" alt="Patient"></div>
+                <div class="testimonial-info"><h4>Sana Bibi</h4><span>Smile Makeover</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TEAM -->
+<section class="team-section" id="team">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="section-tag">👨‍⚕️ Our Team</span>
+            <h2>Meet Our <span class="highlight">Specialists</span></h2>
+            <p>Experienced, certified dental professionals committed to your oral health and beautiful smile.</p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-card reveal" style="transition-delay:0.1s">
+                <div class="team-card-img">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=500&q=80" alt="Dr. Dental Surgeon">
+                </div>
+                <div class="team-card-body">
+                    <h3>Dr. Muhammad Ali</h3>
+                    <p>Chief Dental Surgeon</p>
+                    <div class="team-desc">BDS, FCPS Prosthodontics. 15+ years experience in dental implants and cosmetic dentistry.</div>
+                </div>
+            </div>
+
+            <div class="team-card reveal" style="transition-delay:0.2s">
+                <div class="team-card-img">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&q=80" alt="Dr. Orthodontist">
+                </div>
+                <div class="team-card-body">
+                    <h3>Dr. Saba Noor</h3>
+                    <p>Orthodontist</p>
+                    <div class="team-desc">BDS, MCPS Orthodontics. Specialist in invisible aligners and modern braces systems.</div>
+                </div>
+            </div>
+
+            <div class="team-card reveal" style="transition-delay:0.3s">
+                <div class="team-card-img">
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&q=80" alt="Dr. Endodontist">
+                </div>
+                <div class="team-card-body">
+                    <h3>Dr. Usman Khan</h3>
+                    <p>Endodontist</p>
+                    <div class="team-desc">BDS, FCPS Endodontics. Expert in painless root canal therapy and microsurgery.</div>
+                </div>
+            </div>
+
+            <div class="team-card reveal" style="transition-delay:0.4s">
+                <div class="team-card-img">
+                    <img src="https://images.unsplash.com/photo-1594824476967-48c8b964ac31?w=500&q=80" alt="Dr. Pediatric Dentist">
+                </div>
+                <div class="team-card-body">
+                    <h3>Dr. Hina Aslam</h3>
+                    <p>Pediatric Dentist</p>
+                    <div class="team-desc">BDS, Diploma in Pediatric Dentistry. Gentle care specialist for children of all ages.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="section-tag">📋 Contact Us</span>
+            <h2>Book Your <span class="highlight">Appointment</span></h2>
+            <p>Ready for your new smile? Reach out to us and our team will get back to you promptly.</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="reveal-left">
+                <h3 style="font-size:22px;font-weight:700;margin-bottom:8px;color:var(--text-bright);">Get In Touch</h3>
+                <p style="font-size:15px;color:var(--text-dim);margin-bottom:24px;line-height:1.7;">Visit us at our clinic or reach out through any of the channels below. We're here for you!</p>
+
+                <div class="contact-info-list">
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">📍</div>
+                        <div>
+                            <h4>Our Location</h4>
+                            <p>University Road, Peshawar, KPK, Pakistan</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">📞</div>
+                        <div>
+                            <h4>Phone Number</h4>
+                            <a href="tel:+923018037442">+92 301 803 7442</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">💬</div>
+                        <div>
+                            <h4>WhatsApp</h4>
+                            <a href="https://wa.me/923018037442" target="_blank">Chat with us on WhatsApp</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">🕐</div>
+                        <div>
+                            <h4>Working Hours</h4>
+                            <p>Mon - Sat: 10:00 AM - 9:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">📘</div>
+                        <div>
+                            <h4>Facebook</h4>
+                            <a href="https://www.facebook.com/dentalsquarepeshawar/" target="_blank">@dentalsquarepeshawar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-card reveal-right">
+                <h3 style="font-size:20px;font-weight:700;margin-bottom:24px;color:var(--text-bright);">📅 Book Appointment</h3>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Full Name *</label>
+                        <input type="text" placeholder="Your full name">
+                    </div>
+                    <div class="form-field">
+                        <label>Phone Number *</label>
+                        <input type="tel" placeholder="+92 3XX XXXXXXX">
+                    </div>
+                </div>
+                <div class="form-row full">
+                    <div class="form-field">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="your@email.com">
+                    </div>
+                </div>
+                <div class="form-row full">
+                    <div class="form-field">
+                        <label>Select Service</label>
+                        <select>
+                            <option value="">Choose a service...</option>
+                            <option>Teeth Whitening</option>
+                            <option>Dental Implants</option>
+                            <option>Braces & Aligners</option>
+                            <option>Root Canal</option>
+                            <option>Smile Design</option>
+                            <option>Kids Dentistry</option>
+                            <option>General Checkup</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row full">
+                    <div class="form-field">
+                        <label>Your Message</label>
+                        <textarea placeholder="Tell us about your dental concern..."></textarea>
+                    </div>
+                </div>
+                <button class="btn btn-glow form-submit-btn" id="submitBtn" onclick="submitForm()">Send Appointment Request →</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MAP -->
+<div class="map-section">
+    <div class="map-placeholder">
+        <span class="map-icon">📍</span>
+        <p><strong style="color:var(--text-bright);">Dental Square Peshawar</strong></p>
+        <p>University Road, Peshawar, KPK, Pakistan</p>
+        <a href="https://maps.google.com/?q=Dental+Square+Peshawar" target="_blank">Open in Google Maps →</a>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div>
+            <div class="footer-brand-text"><span>Dental</span><span>Square</span></div>
+            <p>Peshawar's premium dental clinic offering advanced dental care with compassion. Your smile is our mission.</p>
+            <div class="footer-social">
+                <a href="https://www.facebook.com/dentalsquarepeshawar/" target="_blank" title="Facebook">📘</a>
+                <a href="https://wa.me/923018037442" target="_blank" title="WhatsApp">💬</a>
+                <a href="tel:+923018037442" title="Call">📞</a>
+                <a href="mailto:info@dentalsquare.pk" title="Email">📧</a>
+            </div>
+        </div>
+        <div>
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Services</h4>
+            <ul>
+                <li><a href="#services">Teeth Whitening</a></li>
+                <li><a href="#services">Dental Implants</a></li>
+                <li><a href="#services">Braces & Aligners</a></li>
+                <li><a href="#services">Root Canal</a></li>
+                <li><a href="#services">Smile Design</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Contact</h4>
+            <ul>
+                <li><a href="tel:+923018037442">+92 301 803 7442</a></li>
+                <li><a href="https://wa.me/923018037442">WhatsApp Chat</a></li>
+                <li><a href="https://www.facebook.com/dentalsquarepeshawar/" target="_blank">Facebook Page</a></li>
+                <li><a href="#contact">Book Online</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2024 Dental Square Peshawar. All rights reserved. Designed with 🦷 for beautiful smiles.</p>
+    </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<a href="https://wa.me/923018037442" target="_blank" class="floating-btn floating-wa" title="Chat on WhatsApp">
+    💬
+    <div class="ring"></div>
+</a>
+
+<a href="tel:+923018037442" class="floating-btn floating-call" title="Call Us Now">
+    📞
+    <div class="ring"></div>
+</a>
+
+<script>
+/* ===== PRELOADER ===== */
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        document.getElementById('preloader').classList.add('hidden');
+    }, 2500);
+});
+
+/* ===== CUSTOM CURSOR ===== */
+const cursor = document.getElementById('customCursor');
+const trail = document.getElementById('cursorTrail');
+let mx = 0, my = 0, tx = 0, ty = 0;
+
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+function animCursor() {
+    cursor.style.left = mx - 9 + 'px';
+    cursor.style.top = my - 9 + 'px';
+    tx += (mx - tx) * 0.12;
+    ty += (my - ty) * 0.12;
+    trail.style.left = tx - 17 + 'px';
+    trail.style.top = ty - 17 + 'px';
+    requestAnimationFrame(animCursor);
+}
+animCursor();
+
+document.querySelectorAll('a, button, .service-card, .pricing-card, .team-card, .hamburger, .gallery-item, .testimonial-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2)'; cursor.style.borderColor = '#00e5a0'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; cursor.style.borderColor = '#00bfff'; });
+});
+
+/* ===== PARTICLES ===== */
+const pCon = document.getElementById('particlesBg');
+for (let i = 0; i < 45; i++) {
+    const d = document.createElement('div');
+    d.className = 'p-dot';
+    d.style.left = Math.random() * 100 + '%';
+    const s = Math.random() * 3 + 1;
+    d.style.width = s + 'px';
+    d.style.height = s + 'px';
+    d.style.animationDuration = (Math.random() * 25 + 12) + 's';
+    d.style.animationDelay = (Math.random() * 25) + 's';
+    d.style.opacity = Math.random() * 0.25 + 0.05;
+    if (Math.random() > 0.6) d.style.background = '#00e5a0';
+    pCon.appendChild(d);
+}
+
+/* ===== NAVBAR ===== */
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+    highlightNav();
+});
+
+function toggleMenu() {
+    document.getElementById('navMenu').classList.toggle('open');
+    document.getElementById('hamburger').classList.toggle('active');
+}
+
+function closeMenu() {
+    document.getElementById('navMenu').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('active');
+}
+
+/* ===== ACTIVE NAV HIGHLIGHT ===== */
+function highlightNav() {
+    const secs = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.nav-menu a:not(.nav-cta)');
+    let cur = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+    links.forEach(l => {
+        l.classList.remove('active');
+        if (l.getAttribute('href') === '#' + cur) l.classList.add('active');
+    });
+}
+
+/* ===== SCROLL REVEAL ===== */
+const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObs.observe(el));
+
+/* ===== COUNTER ANIMATION ===== */
+let counted = false;
+const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+        if (e.isIntersecting && !counted) {
+            counted = true;
+            document.querySelectorAll('.stat-num[data-target]').forEach(c => {
+                const target = parseInt(c.dataset.target);
+                const dur = 2200;
+                const start = performance.now();
+                function up(now) {
+                    const prog = Math.min((now - start) / dur, 1);
+                    const ease = 1 - Math.pow(1 - prog, 3);
+                    const val = Math.floor(ease * target);
+                    if (target >= 1000) c.textContent = val.toLocaleString() + '+';
+                    else if (c.closest('.stat-card').querySelector('.stat-label').textContent.includes('%')) c.textContent = val + '%';
+                    else c.textContent = val + '+';
+                    if (prog < 1) requestAnimationFrame(up);
+                }
+                requestAnimationFrame(up);
+            });
+        }
+    });
+}, { threshold: 0.5 });
+document.querySelectorAll('.stats-row').forEach(el => counterObs.observe(el));
+
+/* ===== 3D TILT ON CARDS ===== */
+document.querySelectorAll('.service-card, .pricing-card, .team-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        const rx = (y - r.height / 2) / 20;
+        const ry = (r.width / 2 - x) / 20;
+        card.style.transform = `translateY(-8px) perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+});
+
+/* ===== VIDEO ===== */
+function playVideo() {
+    const poster = document.getElementById('videoPoster');
+    const video = document.getElementById('clinicVideo');
+    poster.style.display = 'none';
+    video.style.display = 'block';
+    video.play().catch(() => {
+        poster.style.display = 'block';
+        video.style.display = 'none';
+        alert('🎬 Full clinic tour video coming soon! Visit our Facebook page for videos.');
+    });
+}
+
+/* ===== FORM ===== */
+function submitForm() {
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = '✓ Appointment Requested!';
+    btn.style.background = 'linear-gradient(135deg, #00e5a0, #00b880)';
+    btn.style.pointerEvents = 'none';
+    setTimeout(() => {
+        btn.textContent = 'Send Appointment Request →';
+        btn.style.background = '';
+        btn.style.pointerEvents = '';
+    }, 4000);
+}
+
+/* ===== FORM INPUT EFFECTS ===== */
+document.querySelectorAll('.form-field input, .form-field textarea, .form-field select').forEach(inp => {
+    inp.addEventListener('focus', function() {
+        this.parentElement.style.transform = 'scale(1.01)';
+        this.parentElement.style.transition = 'transform 0.3s ease';
+    });
+    inp.addEventListener('blur', function() {
+        this.parentElement.style.transform = '';
+    });
+});
+
+/* ===== TESTIMONIAL & GALLERY PAUSE ===== */
+['testimonialsTrack', 'galleryScroll'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+        el.addEventListener('mouseenter', () => el.style.animationPlayState = 'paused');
+        el.addEventListener('mouseleave', () => el.style.animationPlayState = 'running');
+    }
+});
+
+/* ===== HERO PARALLAX ===== */
+const heroImg = document.querySelector('.hero-img-main');
+if (heroImg) {
+    document.addEventListener('mousemove', e => {
+        const dx = (e.clientX - window.innerWidth / 2) / 60;
+        const dy = (e.clientY - window.innerHeight / 2) / 60;
+        heroImg.style.transform = `perspective(800px) rotateY(${-5 + dx}deg) rotateX(${3 - dy}deg)`;
+    });
+}
+</script>
+</body>
+</html>
