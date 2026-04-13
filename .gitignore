@@ -1,0 +1,22 @@
+```
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Build outputs
+backend/node_modules/
+frontend/node_modules/
+
+# Backend specific
+backend/package-lock.json
+backend/.env
+
+# Frontend specific  
+frontend/package-lock.json
+frontend/dist/
+frontend/build/
+frontend/.vite/
+
+```
